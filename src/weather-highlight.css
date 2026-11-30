@@ -5,7 +5,21 @@
 .workspace-shell.guide .app .center-weather .weather-title-line h2{width:100%;min-width:0;height:auto}
 .workspace-shell.guide .app .center-weather .weather-heading-title{grid-column:1;grid-row:1;display:flex;align-items:center;gap:8px;white-space:nowrap;font:inherit;color:inherit}
 .workspace-shell.guide .app .center-weather .weather-heading-title>svg{display:block;width:28px;height:28px;flex:0 0 28px}
-.workspace-shell.guide .app .center-weather .info-section-toggle>.weather-header-summary{grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:flex-end;gap:7px;position:static;transform:none;margin:0;padding:0;white-space:nowrap;line-height:28px;font-size:11px;font-weight:400;color:#667e99;letter-spacing:normal}
+.workspace-shell.guide .app .center-weather .info-section-toggle>.weather-header-summary{grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;width:102px;box-sizing:border-box;gap:7px;position:static;transform:none;margin:0;padding:0;white-space:nowrap;line-height:28px;font-size:11px;font-weight:400;color:#667e99;letter-spacing:normal}
 .workspace-shell.guide .app .center-weather .weather-header-summary>strong{font-size:19px;font-weight:700;color:#205a80}
 .workspace-shell.guide .app .center-weather .weather-header-summary>.weather-condition-icon{width:24px;height:24px;flex:0 0 24px}
 .workspace-shell.guide .app .center-weather .info-section-toggle>.info-toggle-sign{grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:flex-end;width:24px;height:40px;margin:0;line-height:1}
+
+/* Keep both right-hand cells the same width and center their contents. */
+.workspace-shell.guide .app #guide-location-action .current-location-button{width:102px;box-sizing:border-box;justify-content:center}
+
+/* Shared icon cells align all three section titles. */
+.workspace-shell.guide .app .journey-title-toggle>svg,
+.workspace-shell.guide .app .center-weather .weather-heading-title>svg,
+.workspace-shell.guide .app .road-traffic .info-section-toggle>svg{width:34px;height:28px;flex:0 0 34px}
+
+@media(max-width:360px){
+.workspace-shell.guide .app .center-weather .info-section-toggle,.workspace-shell.guide .app .map-section>.journey-toggle-heading{column-gap:6px}
+.workspace-shell.guide .app .center-weather .info-section-toggle>.weather-header-summary,.workspace-shell.guide .app #guide-location-action .current-location-button{width:90px}
+.workspace-shell.guide .app #guide-location-action .current-location-button{padding-left:4px;padding-right:4px}
+}
