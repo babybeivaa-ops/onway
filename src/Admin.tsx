@@ -78,6 +78,18 @@ export function Admin({onCompleteAdmission,onCancelMessage,onSendMessage,onArriv
  const roadDistances=useAdminRoadDistances(currentGroups,!archive);
  const visible=archive?archivedVisits(groups,referenceDate,archiveMonth,archiveDate):sortGroupsByArrivalProgress(currentGroups,roadDistances.distances);
  const showDate=(date:string)=>{setArchive(date<referenceDate);if(date<referenceDate){setArchiveMonth(date.slice(0,7));setArchiveDate(date)}};
+ // Initial entry follows the visual tab order, rather than a persisted retired group.
+ const initialGroupSelected=useRef(false);
+ const firstEntryGroup=visible.find(g=>!g.state.admissionCompletedAt&&!isPastAdmission(g,referenceDate))
+  ?? [...visible].sort((a,b)=>b.travelDate.localeCompare(a.travelDate))[0];
+ useEffect(()=>{
+  if(initialGroupSelected.current)return;
+  if(notificationTarget||archive){initialGroupSelected.current=true;return;}
+  if(!firstEntryGroup)return;
+  initialGroupSelected.current=true;
+  setExpandedId(firstEntryGroup.id);
+  if(activeId!==firstEntryGroup.id)onSelect(firstEntryGroup.id);
+ },[firstEntryGroup?.id,activeId,archive,notificationTarget,onSelect]);
  const archiveOrigin=useRef<{id:string}|null>(null);
  const closeArchive=()=>{const origin=archiveOrigin.current;groupScrollTarget.current=null;setArchive(false);setArchiveDate(null);if(origin&&currentGroups.some(g=>g.id===origin.id)){onSelect(origin.id);setExpandedId(origin.id)}else setExpandedId(currentGroups[0]?.id??null);requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelector<HTMLElement>('.admin-heading')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}))};
  const openArchive=()=>{archiveOrigin.current={id:activeId};const latest=groups.filter(g=>isPastAdmission(g,referenceDate)).map(g=>g.travelDate).sort().at(-1);setArchiveMonth((latest??referenceDate).slice(0,7));setArchiveDate(null);setArchive(true);setExpandedId(null);requestAnimationFrame(()=>document.getElementById('admin-group-list')?.scrollIntoView({behavior:'smooth',block:'start'}))};
