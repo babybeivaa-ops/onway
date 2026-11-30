@@ -2,15 +2,15 @@
 /* One title style and icon cell for all three guide cards. */
 .workspace-shell.guide .app :is(.journey-title-toggle,.weather-heading-title,.road-traffic .info-section-toggle){font-family:"Pretendard Variable",sans-serif;font-size:20px;font-weight:750;line-height:28px;letter-spacing:-.5px;color:#24364a}
 .workspace-shell.guide .app .journey-title-toggle>svg,.workspace-shell.guide .app .center-weather .weather-heading-title>svg,.workspace-shell.guide .app .road-traffic .info-section-toggle>svg{display:block;width:34px;height:28px;flex:0 0 34px}
-.workspace-shell.guide .app .center-weather .info-section-toggle{display:grid;grid-template-columns:max-content max-content minmax(0,1fr) 12px;align-items:center;gap:6px;width:100%;min-height:40px;position:static}
+.workspace-shell.guide .app .center-weather .info-section-toggle{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;width:100%;min-height:40px;position:static}
 .workspace-shell.guide .app .center-weather .weather-title-line,.workspace-shell.guide .app .center-weather .weather-title-line h2{width:100%;min-width:0;height:auto}
 .workspace-shell.guide .app .center-weather .weather-heading-title{grid-column:1;grid-row:1;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .workspace-shell.guide .app .center-weather .info-section-toggle>.weather-header-summary{grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;position:static;transform:none;margin:0;padding:0;white-space:nowrap;line-height:28px;font-size:11px;font-weight:400;color:#667e99;letter-spacing:normal}
 .workspace-shell.guide .app .center-weather .weather-header-summary>strong{font-size:17px;font-weight:700;color:#205a80}
 .workspace-shell.guide .app .center-weather .weather-header-summary>.weather-condition-icon{width:20px;height:20px;flex:0 0 20px}
-.workspace-shell.guide .app .center-weather .info-section-toggle>.weather-location-label{grid-column:3;grid-row:1;justify-self:end;margin:0;padding:0;font-size:10px;font-weight:400;white-space:nowrap;line-height:18px;color:#667e99;letter-spacing:normal}
-.workspace-shell.guide .app .center-weather .info-section-toggle>.info-toggle-sign{grid-column:4;grid-row:1;display:flex;align-items:center;justify-content:flex-end;width:12px;height:40px;margin:0;line-height:1}
-@media(max-width:520px){.workspace-shell.guide .app :is(.journey-title-toggle,.weather-heading-title,.road-traffic .info-section-toggle){font-size:18px}.workspace-shell.guide .app .center-weather .info-section-toggle>.weather-location-label{font-size:9px}}
+.workspace-shell.guide .app .center-weather .weather-header-end>.weather-location-label{grid-column:3;grid-row:1;justify-self:end;margin:0;padding:0;font-size:10px;font-weight:400;white-space:nowrap;line-height:18px;color:#667e99;letter-spacing:normal}
+.workspace-shell.guide .app .center-weather .weather-header-end>.info-toggle-sign{grid-column:4;grid-row:1;display:flex;align-items:center;justify-content:flex-end;width:12px;height:40px;margin:0;line-height:1}
+@media(max-width:520px){.workspace-shell.guide .app :is(.journey-title-toggle,.weather-heading-title,.road-traffic .info-section-toggle){font-size:18px}.workspace-shell.guide .app .center-weather .weather-header-end>.weather-location-label{font-size:9px}}
 @media(max-width:360px){
 .workspace-shell.guide .app :is(.journey-title-toggle,.weather-heading-title,.road-traffic .info-section-toggle){font-size:14px}
 .workspace-shell.guide .app .journey-title-toggle>svg,.workspace-shell.guide .app .center-weather .weather-heading-title>svg,.workspace-shell.guide .app .road-traffic .info-section-toggle>svg{width:24px;flex-basis:24px}
@@ -19,5 +19,8 @@
 .workspace-shell.guide .app .center-weather .weather-header-summary>strong{font-size:14px}
 .workspace-shell.guide .app .center-weather .weather-header-summary>.weather-condition-icon{width:16px;height:16px;flex-basis:16px}
 .workspace-shell.guide .app .center-weather .info-section-toggle>.weather-header-summary{gap:3px}
-.workspace-shell.guide .app .center-weather .info-section-toggle>.weather-location-label{font-size:9px}
+.workspace-shell.guide .app .center-weather .weather-header-end>.weather-location-label{font-size:9px}
 }
+
+.workspace-shell.guide .app .center-weather .weather-header-end{grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+@media(max-width:360px){.workspace-shell.guide .app .center-weather .weather-header-end{gap:4px}}
