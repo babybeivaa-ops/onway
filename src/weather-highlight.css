@@ -26,14 +26,14 @@
 @media(max-width:360px){.workspace-shell.guide .app .center-weather .weather-header-end{gap:4px}}
 
 /* Keep forecast details evenly spaced without stretching the condition column. */
-.app .center-weather .weather-summary{column-gap:8px;row-gap:6px}
-.app .center-weather .weather-summary>span:not(.weather-wind){margin-left:8px}
-.app .center-weather .weather-hours li{grid-template-columns:1.35fr 1.1fr .65fr .9fr 1.15fr;column-gap:8px;align-items:center}
+.workspace-shell.guide .app .center-weather .weather-summary{column-gap:8px;row-gap:6px}
+.workspace-shell.guide .app .center-weather .weather-summary>span:not(.weather-wind){margin-left:24px}
+.app .center-weather .weather-hours li{grid-template-columns:1.35fr .8fr .85fr .85fr 1.3fr;column-gap:8px;align-items:center}
 .app .center-weather .weather-hours li>time{white-space:nowrap}
 .app .center-weather .weather-hour-condition{grid-template-columns:18px auto;justify-content:start}
-.app .center-weather .weather-hour-temperature{text-align:center}
-.app .center-weather .weather-hour-rain{text-align:center}
-.app .center-weather .weather-hour-wind{display:flex;justify-content:flex-end;gap:3px}
+.app .center-weather .weather-hour-temperature{text-align:left}
+.app .center-weather .weather-hour-rain{text-align:left}
+.app .center-weather .weather-hour-wind{display:flex;justify-content:flex-start;gap:4px}
 @media(max-width:440px){.app .center-weather .weather-hours li{column-gap:5px;font-size:11px}}
 @media(max-width:360px){
 .app .center-weather .weather-hours li{grid-template-columns:7em minmax(0,1fr) 3em;row-gap:6px}
