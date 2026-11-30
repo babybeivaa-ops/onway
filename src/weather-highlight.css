@@ -28,15 +28,15 @@
 /* Keep forecast details evenly spaced without stretching the condition column. */
 .workspace-shell.guide .app .center-weather .weather-summary{column-gap:8px;row-gap:6px}
 .workspace-shell.guide .app .center-weather .weather-summary>span:not(.weather-wind){margin-left:0}
-.app .center-weather .weather-hours{display:grid;grid-template-columns:repeat(5,max-content);justify-content:space-between;column-gap:0;padding:0 12px}
-.app .center-weather .weather-hours li{display:grid;grid-column:1/-1;grid-template-columns:subgrid;column-gap:normal;align-items:center}
+.app .center-weather .weather-hours{display:block;padding:0 12px}
+.app .center-weather .weather-hours li{display:grid;width:100%;box-sizing:border-box;grid-template-columns:7em 5em 3em 4.5em 6.5em;justify-content:space-between;column-gap:4px;align-items:center}
 .app .center-weather .weather-hours li>time{white-space:nowrap}
 .app .center-weather .weather-hour-condition{grid-template-columns:18px auto;justify-content:start}
 .app .center-weather .weather-hour-temperature,.app .center-weather .weather-hour-rain{text-align:left}
 .app .center-weather .weather-hour-wind{display:flex;justify-content:flex-start;gap:4px}
-@media(max-width:440px){.app .center-weather .weather-hours li{font-size:11px}}
+@media(max-width:440px){.app .center-weather .weather-hours{padding:0 4px}.app .center-weather .weather-hours li{font-size:11px;grid-template-columns:6.8em 4.6em 2.7em 4.2em 6em;column-gap:3px}}
 @media(max-width:360px){
-.app .center-weather .weather-hours li{font-size:10px}
+.app .center-weather .weather-hours li{font-size:10px;grid-template-columns:6.3em 4.2em 2.6em 3.8em 5.7em;column-gap:2px}
 .app .center-weather .weather-hour-rain,.app .center-weather .weather-hour-wind{grid-column:auto;justify-self:start}
 }
 
@@ -54,4 +54,4 @@
 
 .workspace-shell.guide .app :is(.center-weather,.road-traffic) p.info-footnote{margin:6px 0 0;font-size:11px;line-height:16px}
 
-@media(max-width:360px){.app .center-weather .weather-hours{padding:0 4px}.workspace-shell.guide .app .center-weather .weather-summary{padding-left:10px;padding-right:10px}}
+@media(max-width:360px){.app .center-weather .weather-hours{padding:0}.workspace-shell.guide .app .center-weather .weather-summary{padding-left:10px;padding-right:10px}}
