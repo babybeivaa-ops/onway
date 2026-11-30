@@ -51,3 +51,5 @@
 .workspace-shell.guide .app .center-weather .weather-summary>span:not(.weather-main-temperature){font-size:10px}
 .workspace-shell.guide .app .center-weather .weather-summary>.weather-main-temperature{gap:4px}
 }
+
+.workspace-shell.guide .app :is(.center-weather,.road-traffic) p.info-footnote{margin:6px 0 0;font-size:11px;line-height:16px}
