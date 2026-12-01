@@ -1412,3 +1412,6 @@ dialog:has(>.checkpoint-editor)>.dialog-head h2{font-size:20px}
 
 
 .workspace-shell.admin .admin-page .visit-date-arrival .planned-arrival-heading h3{color:#526477}
+
+/* Optical alignment for the departure illustration. */
+.admin-page .group-quick-tabs .admitted-group-stack button[data-admitted=true] .past-admission-status[data-status=departed]>svg{transform:translateX(-4px) scale(1.16)}
