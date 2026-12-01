@@ -21,6 +21,8 @@ const confirmedTrainingErrors=new Set([
  '으초이후련자비체천6: (이)','우주인후련자비체천6: (0)',
 ].map(key));
 export function confirmedProgramActivity(value:string){
+ // Verified against the supplied December joint-school timetable.
+ if(['681미션','dart미션'].includes(key(value)))return 'DART 미션';
  if(key(value)===key('자기우도알동'))return '자기주도 활동';
  if(key(value)===key('우주착륙션 제작'))return '우주착륙선 제작';
  if(key(value)===key('우구작륙선 제삭'))return '우주착륙선 제작';

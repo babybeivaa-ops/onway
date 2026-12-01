@@ -60,3 +60,16 @@ test('unknown, truncated and ambiguous names are preserved for review',()=>{
 test('existing editor drafts are corrected without mutating saved rows',()=>{const g={sessions:[{activity:'으초이후련자비체천6: (0)',place:'세미나실'}]};const fixed=normalizeProgramGroup(g,programActivities);assert.equal(fixed.sessions[0].activity,'우주인훈련장비체험 & S.O.S.');assert.equal(fixed.sessions[0].place,'세미나실');assert.equal(g.sessions[0].activity,'으초이후련자비체천6: (0)')});
 
 test('user-confirmed OCR error is corrected in saved display and future imports',()=>{for(const raw of ['으초이후련자비체천6: (0)','으초이후련자비체천6: (O)','으초이후련자비체천6: (ㅇ)']){assert.equal(confirmedProgramActivity(raw),'우주인훈련장비체험 & S.O.S.');assert.equal(matchProgramActivity(raw,programActivities).needsReview,false)}assert.equal(confirmedProgramActivity('덕흥천문대 소개'),'덕흥천문대 소개')});
+
+test('new DART program corrects verified OCR without guessing arbitrary missions',()=>{
+ assert(programActivities.includes('DART 미션'));
+ for(const input of ['DART 미션','DART미션','dart 미션','681 미션']){
+  assert.equal(matchProgramActivity(input,programActivities).activity,'DART 미션');
+  assert.equal(matchProgramActivity(input,programActivities).needsReview,false);
+  assert.equal(confirmedProgramActivity(input),'DART 미션');
+ }
+ for(const input of ['미션','새로운 미션','123 미션'])assert.equal(matchProgramActivity(input,programActivities).activity,input);
+ const original={sessions:[{activity:'681 미션',place:'팀미팅룸'}]};
+ assert.equal(normalizeProgramGroup(original,programActivities).sessions[0].activity,'DART 미션');
+ assert.equal(original.sessions[0].activity,'681 미션');
+});
