@@ -29,3 +29,8 @@ test('joint abbreviated schools identify the shared project column',()=>{
  assert.throws(()=>selectedProgramRegistration([group],'입암초','2026-12-07'),/찾지 못/);
  assert.throws(()=>selectedProgramRegistration([group],'수곡초+다른초','2026-12-07'),/찾지 못/);
 });
+
+test('multiline header recovery prefers joint school row over misread project title',()=>{
+ const identity=programRegistrationIdentity(['착은학교 지원사업 8차','4~6학년 / 36+5명','ㅣ 정읍 수곡초+입암초 ㅣ']);
+ assert.equal(identity.name,'정읍 수곡초+입암초');assert(identity.aliases.includes('작은학교 지원사업 8차'));
+});

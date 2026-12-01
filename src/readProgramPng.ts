@@ -72,6 +72,10 @@ export async function readProgramPng(file:File,progress:(s:string)=>void,selecti
     const text=await crop(x+unit*.08,box.y+row*unit*.95,box.right-x-unit*.16,unit*.88);
     if(text)lines.push(text);
    }
+   // Thin header rows can drift from the estimated row height. Read the
+   // entire bounded header as well, so the final school/coalition row survives.
+   const headerText=await crop(x+unit*.08,box.y,box.right-x-unit*.16,bottom-box.y,false,true);
+   lines.push(...headerText.split('\n').map(line=>line.trim()).filter(Boolean));
    // A wide merged school header has large colored margins. OCR can turn
    // its border into a line of invented characters. Retry the centered title
    // without those margins, but accept only a complete institution name.
