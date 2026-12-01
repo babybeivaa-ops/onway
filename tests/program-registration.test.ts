@@ -20,3 +20,12 @@ test('same project title never joins separate schools or dates',()=>{
 });
 
  test('browser OCR elementary school suffix is normalized before selection',()=>{ const identity=programRegistrationIdentity(['광주화정남초틀학교','6학년 / 156+10명']); assert.equal(identity.name,'광주화정남초등학교'); const group={...identity,start:'2026-11-19',end:'2026-11-19',sessions:[]}; assert.equal(selectedProgramRegistration([group],'광주 화정남초등학교','2026-11-19'),group); });
+
+test('joint abbreviated schools identify the shared project column',()=>{
+ const identity=programRegistrationIdentity(['작은학교 지원사업 8차','4~6학년 / 36+5명','(팀) 지현 / 상은','정읍 수곡초+입암초']);
+ assert.equal(identity.name,'정읍 수곡초+입암초');
+ const group={...identity,start:'2026-12-07',end:'2026-12-09',sessions:[]};
+ for(const name of ['수곡초+입암초','입암초등학교 + 정읍 수곡초등학교','수곡초 · 입암초'])assert.equal(selectedProgramRegistration([group],name,'2026-12-07'),group);
+ assert.throws(()=>selectedProgramRegistration([group],'입암초','2026-12-07'),/찾지 못/);
+ assert.throws(()=>selectedProgramRegistration([group],'수곡초+다른초','2026-12-07'),/찾지 못/);
+});
