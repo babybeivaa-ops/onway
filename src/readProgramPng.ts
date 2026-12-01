@@ -3,7 +3,7 @@ import {matchProgramActivity,suggestProgramActivity} from './programActivityMatc
 import {programActivities,programPlaces} from './programTimetable';
 import {displayProgramPlace} from './programPlaces';
 import {selectedProgramRegistration} from './programSelection';
-import {programRowAnchor,programTime} from './programRows';
+import {programRowAnchor,programTime,programTitleTop} from './programRows';
 import type {ProgramPlan,ProgramGroup} from './programPlan';
 import {monday} from './weeklyMeals';
 import {programDates} from './programDates';
@@ -135,7 +135,8 @@ export async function readProgramPng(file:File,progress:(s:string)=>void,selecti
   for(const row of activityRows){const owner=[...registrations].reverse().find(r=>r.box.y<row.y&&Math.max(row.x,labelRight+2)>=r.box.x-unit&&row.x<r.box.right);if(!owner||(selected&&owner.group!==selected))continue;const date=dateFor(row.y);if(!date)continue;
    // Anchor to the activity cell, not the nearby purple date header.
    const textX=Math.max(row.x,labelRight+2),right=Math.min(row.right,owner.box.right);if(right-textX<40)continue;
-   let top=row.y;
+   // Text can split the title background; anchor from its bottom edge.
+   let top=programTitleTop(row,unit);
    for(let y=Math.max(0,Math.floor(row.y-unit*.75));y<row.y;y++){let hits=0;for(let x=textX+2;x<right-2;x++){const i=(y*canvas.width+x)*4;const [r,g,b]=pixels.data.slice(i,i+3);if(Math.max(r,g,b)<215&&Math.max(r,g,b)-Math.min(r,g,b)<20)hits++;}if(hits/(right-textX-4)>.85)top=y+1;}
    const anchor=programRowAnchor(row,rows,unit);
    if(!sharedTimes.has(anchor.y)){
@@ -144,7 +145,9 @@ export async function readProgramPng(file:File,progress:(s:string)=>void,selecti
     sharedTimes.set(anchor.y,time);
    }
    let time=sharedTimes.get(anchor.y)!;
-   const block=(await crop(textX+1,top,right-textX-2,unit*4,false,true)).split('\n').map(line=>line.trim()).filter(Boolean);
+   const nextActivity=rows.filter(r=>r.y>row.bottom&&r.x<right&&r.right>textX).sort((a,b)=>a.y-b.y)[0];
+   const blockHeight=Math.min(unit*4,nextActivity?programTitleTop(nextActivity,unit)-top:unit*4);
+   const block=(await crop(textX+1,top,right-textX-2,blockHeight,false,true)).split('\n').map(line=>line.trim()).filter(Boolean);
    const activity=(await crop(textX+2,top,right-textX-3,unit*.88)||block[0]||'').replace(/^[ㅣ.\s]+/,'');
    let place=block.length>=2?block.at(-1)!:'';
    if(!programPlaces.some(room=>displayProgramPlace(place).includes(room))){

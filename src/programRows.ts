@@ -8,3 +8,5 @@ export function programTime(text:string){
  if(!m||+m[1]>23||+m[3]>23||+m[2]>59||+m[4]>59)return '';
  return `${m[1].padStart(2,'0')}:${m[2]}~${m[3].padStart(2,'0')}:${m[4]}`;
 }
+
+export function programTitleTop(row:ProgramRowBox,unit:number){return Math.min(row.y,row.bottom-unit+2)}
