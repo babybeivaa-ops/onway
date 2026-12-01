@@ -141,7 +141,7 @@ export async function readProgramPng(file:File,progress:(s:string)=>void,selecti
    const anchor=programRowAnchor(row,rows,unit);
    if(!sharedTimes.has(anchor.y)){
     let time='';
-    for(const offset of [-unit*.15,-unit*.35,0]){time=programTime(await crop(tableLeft,anchor.y+offset,labelRight-tableLeft,unit,true));if(time)break;}
+    for(const offset of [-unit*.15,-unit*.35,0,unit*.15]){time=programTime(await crop(tableLeft,anchor.y+offset,labelRight-tableLeft,unit,true));if(time)break;}
     sharedTimes.set(anchor.y,time);
    }
    let time=sharedTimes.get(anchor.y)!;
