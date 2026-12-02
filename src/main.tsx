@@ -69,7 +69,7 @@ function App({onCancelMessage,chatSender='guide',saving=false,saveFailed=false,s
  useEffect(()=>{const meal=s.waypoints.find(p=>p.kind==='meal'&&p.included);if(!s.trip.meal.enabled||!meal||!s.waypoints.some(p=>p.id==='ic'&&p.included))return;const normalized=orderMealAndIc(s);if(normalized!==s){setS(prev=>orderMealAndIc(prev));return;}if(meal.place||!meal.name.trim()||meal.name==='점심식사 장소')return;const controller=new AbortController();void searchMealPlaces(meal.name,AbortSignal.any([controller.signal,AbortSignal.timeout(30000)])).then(items=>{if(controller.signal.aborted||orderMealFromCandidates(s,items)===s)return;setS(prev=>orderMealFromCandidates(prev,items));}).catch(()=>{});return()=>controller.abort();},[s.waypoints,s.reports,s.trip.meal.enabled]);
  const [reportPointLocked,setReportPointLocked]=useState(false);
  const [chatOpen,setChatOpen]=useState(false);
- const chatNotice=useGuideChatNotice(group.id,s.centerMessages??[],documentToken,chatOpen,()=>setChatOpen(true),chatSender==='guide');
+ const chatNotice=useGuideChatNotice(group.id,s.centerMessages??[],documentToken,chatOpen,()=>setChatOpen(true),true,chatSender==='admin'?'admin-preview':'guide');
  const [usageOpen,setUsageOpen]=useState(needsUsageGuide);
  const [journeyOpen,setJourneyOpen]=useState(false);
  const [countDetailsOpen,setCountDetailsOpen]=useState(false);

@@ -1,8 +1,8 @@
 import {useEffect,useState} from 'react';
 import type {CenterMessage} from './types';
 import {sharedRequest} from './sharedClient';
-export function useGuideChatNotice(groupId:string,messages:CenterMessage[],token:string|undefined,open:boolean,onOpen:()=>void,enabled=true){
- const storageKey='onway-guide-chat-read:'+groupId;
+export function useGuideChatNotice(groupId:string,messages:CenterMessage[],token:string|undefined,open:boolean,onOpen:()=>void,enabled=true,readScope:'guide'|'admin-preview'='guide'){
+ const storageKey=(readScope==='admin-preview'?'onway-admin-preview-chat-read:':'onway-guide-chat-read:')+groupId;
  const [read,setRead]=useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch{return []}});
  const [live,setLive]=useState<CenterMessage[]>([]);
  useEffect(()=>{let alive=true,busy=false;
